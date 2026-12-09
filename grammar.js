@@ -1726,7 +1726,7 @@ module.exports = grammar({
 
     reserved_number: _ => choice('infinity', 'not_a_number'),
 
-    charstring: _ => /\"(\\.|\"\"|[^\"])*\"/,
+    charstring: _ => /\"(?:\\\\.|\"\"|[^\"\\])*\"/,
     comment: $ => token(choice(
       seq('//', /[^\n\r]*/),
       seq(
